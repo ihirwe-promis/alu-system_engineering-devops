@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Installs HAProxy and balances HTTP traffic across both web servers.
+
+set -e
+
+apt-get update -y
+apt-get install -y haproxy
+cat > /etc/haproxy/haproxy.cfg <<'HAPROXY'
+global
+    log /dev/log local0
+    log /dev/log local1 notice
+    daemon
+    maxconn 2048
+
+defaults
+    log global
+    mode http
+    option httplog
+    option dontlognull
+    option forwardfor
+    timeout connect 5s
+    timeout client 50s
+    timeout server 50s
+
+frontend http_front
+    bind *:80
+    default_backend web_servers
+
+backend web_servers
+    balance roundrobin
+    option httpchk GET /
+    server 7289-web-01 13.40.153.42:80 check
+    server 7289-web-02 18.171.177.2:80 check
+HAPROXY
+if grep -q '^ENABLED=' /etc/default/haproxy; then
+    sed -i 's/^ENABLED=.*/ENABLED=1/' /etc/default/haproxy
+else
+    printf '%s\n' 'ENABLED=1' >> /etc/default/haproxy
+fi
+update-rc.d haproxy defaults
+haproxy -c -f /etc/haproxy/haproxy.cfg
+service haproxy restart
