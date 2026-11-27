@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Runs whoami as the user supplied as the first argument.
+
+su -s /bin/sh "$1" -c 'whoami'
