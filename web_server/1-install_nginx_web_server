@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Installs Nginx and serves the required message from the web root.
+
+set -e
+
+apt-get update -y
+apt-get install -y nginx
+printf '%s\n' 'Holberton School for the win!' > /var/www/html/index.html
+service nginx restart

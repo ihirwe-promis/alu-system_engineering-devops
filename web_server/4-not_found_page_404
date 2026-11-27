@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Installs Nginx with a permanent redirect and the required custom 404 page.
+
+set -e
+
+apt-get update -y
+apt-get install -y nginx
+cat > /etc/nginx/sites-available/default <<'NGINX'
+server {
+    listen 80 default_server;
+    server_name _;
+    root /var/www/html;
+    index index.html;
+    error_page 404 /404.html;
+
+    location /redirect_me {
+        return 301 https://www.youtube.com/watch?v=QH2-TGUlwu4;
+    }
+
+    location = /404.html {
+        internal;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+NGINX
+printf '%s\n' 'Holberton School for the win!' > /var/www/html/index.html
+printf '%s\n' "Ceci n'est pas une page" > /var/www/html/404.html
+nginx -t && service nginx restart

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Installs Nginx and configures a permanent redirect at /redirect_me.
+
+set -e
+
+apt-get update -y
+apt-get install -y nginx
+cat > /etc/nginx/sites-available/default <<'NGINX'
+server {
+    listen 80 default_server;
+    server_name _;
+    root /var/www/html;
+    index index.html;
+
+    location /redirect_me {
+        return 301 https://www.youtube.com/watch?v=QH2-TGUlwu4;
+    }
+}
+NGINX
+printf '%s\n' 'Holberton School for the win!' > /var/www/html/index.html
+nginx -t && service nginx restart
