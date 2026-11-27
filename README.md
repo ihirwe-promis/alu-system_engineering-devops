@@ -23,4 +23,5 @@ See [`firewall/README.md`](firewall/README.md) for the firewall task.
 ## Web stack debugging
 
 See [`web_stack_debugging_0/README.md`](web_stack_debugging_0/README.md) for the
-Apache container task.
+Apache container task and [`web_stack_debugging_1/README.md`](web_stack_debugging_1/README.md)
+for the Nginx container task.

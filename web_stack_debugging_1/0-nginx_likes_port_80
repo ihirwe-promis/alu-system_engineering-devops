@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Starts Nginx so it listens on port 80 inside the container.
+
+service nginx start
