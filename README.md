@@ -35,3 +35,8 @@ the user and Nginx privilege tasks.
 
 See [`web_stack_debugging_3/README.md`](web_stack_debugging_3/README.md) for
 the WordPress Puppet fix.
+
+## Web stack debugging 4
+
+See [`web_stack_debugging_4/README.md`](web_stack_debugging_4/README.md) for
+the Nginx file descriptor limit fix.
