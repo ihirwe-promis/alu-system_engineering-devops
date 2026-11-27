@@ -27,4 +27,6 @@ http {
     }
 }
 NGINX
+mkdir -p /var/lib/nginx/body /var/cache/nginx
+chown -R nginx:nginx /var/lib/nginx /var/cache/nginx
 su -s /bin/sh -c '/usr/sbin/nginx -t -c /etc/nginx/nginx-unprivileged.conf && /usr/sbin/nginx -c /etc/nginx/nginx-unprivileged.conf' nginx
