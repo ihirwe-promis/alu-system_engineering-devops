@@ -5,10 +5,11 @@ set -e
 
 id nginx >/dev/null 2>&1 || useradd --system --no-create-home \
     --shell /usr/sbin/nologin nginx
+pkill apache2 || true
 service nginx stop || true
-sed -ri 's/(listen[[:space:]]+(\[::\]:)?)80([[:space:];])/\18080\3/g' \
-    /etc/nginx/sites-available/default
+sed -i 's/\<80\>/8080/g' /etc/nginx/sites-available/default
 sed -i 's/^user .*/user nginx;/' /etc/nginx/nginx.conf
 sed -i 's|^pid .*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf
-chown -R nginx:nginx /var/log/nginx
-su -s /bin/sh -c '/usr/sbin/nginx' nginx
+mkdir -p /var/log/nginx /var/lib/nginx/body /var/cache/nginx
+chown -R nginx:nginx /var/log/nginx /var/lib/nginx /var/cache/nginx
+su -s /bin/sh -c '/usr/sbin/nginx -t && /usr/sbin/nginx' nginx
