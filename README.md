@@ -1,7 +1,7 @@
 # ALU System Engineering and DevOps
 
-This repository contains SSH, web server, load balancer, and firewall projects
-for the assigned Ubuntu servers.
+This repository contains SSH, web server, load balancer, firewall, and web
+stack debugging projects.
 
 ## SSH
 
@@ -19,3 +19,8 @@ tasks.
 ## Firewall
 
 See [`firewall/README.md`](firewall/README.md) for the firewall task.
+
+## Web stack debugging
+
+See [`web_stack_debugging_0/README.md`](web_stack_debugging_0/README.md) for the
+Apache container task.

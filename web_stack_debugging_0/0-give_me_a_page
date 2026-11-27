@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Starts Apache and serves the required Hello Holberton page.
+
+set -e
+
+mkdir -p /var/www/html
+printf '%s\n' 'Hello Holberton' > /var/www/html/index.html
+service apache2 start
