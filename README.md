@@ -30,3 +30,8 @@ for the Nginx container task.
 
 See [`web_stack_debugging_2/README.md`](web_stack_debugging_2/README.md) for
 the user and Nginx privilege tasks.
+
+## Web stack debugging 3
+
+See [`web_stack_debugging_3/README.md`](web_stack_debugging_3/README.md) for
+the WordPress Puppet fix.
